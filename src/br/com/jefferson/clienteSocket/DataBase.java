@@ -1,0 +1,83 @@
+package br.com.jefferson.clienteSocket;
+
+import br.com.jefferson.constates.TipoCliente;
+import br.com.jefferson.model.Funcionario;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.PrintWriter;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DataBase extends ClienteSocket {
+
+    private final List<Funcionario> funcionarioList;
+
+   
+
+    public DataBase(String IP, int PORT) {
+        super(IP, PORT, TipoCliente.DATA_BASE);
+        this.funcionarioList = new ArrayList<>();
+    }
+
+    public List<Funcionario> getFuncionarioList() {
+        return funcionarioList;
+    }
+    
+    @Override
+    public void start(){
+        try {
+            Socket cliente = new Socket(getIP(), getPORT());
+            PrintWriter output = new PrintWriter(cliente.getOutputStream(), true);
+            // BufferedReader input = new BufferedReader(new InputStreamReader(cliente.getInputStream()));
+            output.println( getIDENTIFICADOR());
+
+            ObjectOutputStream objectOutput = new ObjectOutputStream(cliente.getOutputStream());
+            ObjectInputStream objectInput = new ObjectInputStream(cliente.getInputStream());
+            System.out.println("Database conectado ao servidor. Aguardando dados...");
+            
+            while (true) { 
+                String comando =(String) objectInput.readObject();
+
+                switch (comando) {
+                    case "1" :
+                        objectOutput.writeObject( this.getFuncionarioList());
+                        objectOutput.flush();
+                        break;
+                    case"2":
+
+                        Funcionario funcionario;
+                        
+                        funcionario = (Funcionario) objectInput.readObject();
+                        funcionarioList.add(funcionario);
+                        System.out.println("Recebido: " + funcionario.getNome());
+                        objectOutput.writeObject("status:201");
+
+                       
+                        break;
+                    case "3":
+
+                        break;
+                    case "4":
+
+                        break;
+                    default:
+                    break;
+                }
+                
+               
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+        // TODO Auto-generated catch block
+        
+
+    }
+
+    public static void main(String[] args) {
+        ClienteSocket d = new DataBase("127.0.0.1", 11000);
+        d.start();
+    }
+}
