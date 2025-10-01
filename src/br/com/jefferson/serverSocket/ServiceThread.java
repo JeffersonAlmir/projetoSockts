@@ -1,24 +1,35 @@
 package br.com.jefferson.serverSocket;
 
-import java.net.Socket;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 
 public abstract class ServiceThread extends Thread{  
-   private Socket clientSocket;
+   
+    private final  ObjectOutputStream objectOutput;
+    private final  ObjectInputStream objectInput;
+    
 
-    public ServiceThread(Socket clientSocket) {
-        this.clientSocket = clientSocket;
+   
+    public ServiceThread(ObjectOutputStream objectOutput, ObjectInputStream objectInput) {
+        this.objectOutput = objectOutput;
+        this.objectInput = objectInput;
     }
 
-    public void setClientSocket(Socket clientSocket) {
-        this.clientSocket = clientSocket;
+
+    public ObjectOutputStream getObjectOutput() {
+        return objectOutput;
     }
+
+
+    public ObjectInputStream getObjectInput() {
+        return objectInput;
+    }
+
 
     @Override
     public abstract  void run();
 
-    public Socket getClientSocket() {
-        return clientSocket;
-    }
+   
 
 
 

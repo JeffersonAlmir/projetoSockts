@@ -1,23 +1,17 @@
 package br.com.jefferson.serverSocket;
 
-import java.util.Arrays;
-import java.util.List;
-
 public class ServiceMessage {
 
+    public String getMenu() {
+        StringBuilder menu = new StringBuilder();
 
-    public List<String> getMenu(){
+        menu.append("\n===== MENU =====\n");
+        menu.append("1 - Listar Funcionario\n");
+        menu.append("2 - Adicionar Funcionario\n");
+        menu.append("3 - Deletar Funcionario\n");
+        menu.append("4 - Sair\n");
+        menu.append("Escolha uma opção: \n");
 
-        return Arrays.asList(
-            "===== MENU =====",
-            "1 - Listar Funcionario",
-            "2 - Adicionar Funcionario",
-            "3 - Deletar Funcionario",
-            "4 - Sair",
-            "Escolha uma opção: ",
-            "*Fim*"
-
-        );
-
+        return menu.toString();
     }
 }
